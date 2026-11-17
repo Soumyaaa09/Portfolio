@@ -1,25 +1,31 @@
-import React, { createContext, useState, useEffect } from "react";
+import React, { createContext, useState, useLayoutEffect } from "react";
 
-export const ThemeContext = createContext();
+export const ThemeContext = createContext({
+  theme: "dark",
+  toggleTheme: () => {},
+});
 
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(() => {
-    const savedTheme = localStorage.getItem("portfolio-theme");
-    return savedTheme || "light";
+    try {
+      return localStorage.getItem("portfolio-theme") || "dark";
+    } catch {
+      return "dark";
+    }
   });
 
-  useEffect(() => {
-    localStorage.setItem("portfolio-theme", theme);
-    // Apply a class to the root element for global CSS targeting
-    if (theme === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
+  // useLayoutEffect applies the class before first paint (no light-mode flash)
+  useLayoutEffect(() => {
+    try {
+      localStorage.setItem("portfolio-theme", theme);
+    } catch {
+      /* storage unavailable */
     }
+    document.documentElement.classList.toggle("dark", theme === "dark");
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme((prevTheme) => (prevTheme === "light" ? "dark" : "light"));
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
   };
 
   return (

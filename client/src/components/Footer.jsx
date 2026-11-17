@@ -1,28 +1,50 @@
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaEnvelope, FaArrowUp } from "react-icons/fa";
 
 function Footer() {
   return (
     <footer className="footer">
-      <h3>SOUMYA RANJAN ROUT</h3>
+      <div className="footer-word" aria-hidden="true">
+        ANONYMS
+      </div>
 
-      <p>Aspiring Cloud Engineer & Full Stack Developer</p>
+      <div className="container footer-inner">
+        <div>
+          <h3 className="footer-name">SOUMYA RANJAN ROUT</h3>
+          <p className="footer-role">
+            Aspiring Cloud Engineer &amp; Full Stack Developer
+          </p>
+        </div>
 
-      <div className="footer-icons">
-        <a
-          href="https://github.com/Soumyaaa09"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <FaGithub />
-        </a>
-
-        <a
-          href="https://www.linkedin.com/in/soumyarout048"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <FaLinkedin />
-        </a>
+        <div className="footer-icons">
+          <a
+            href="https://github.com/Soumyaaa09"
+            target="_blank"
+            rel="noreferrer"
+            className="social-btn"
+            aria-label="GitHub"
+          >
+            <FaGithub />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/soumyarout048"
+            target="_blank"
+            rel="noreferrer"
+            className="social-btn"
+            aria-label="LinkedIn"
+          >
+            <FaLinkedin />
+          </a>
+          <a
+            href="mailto:rsoumyaranjan214@gmail.com"
+            className="social-btn"
+            aria-label="Email"
+          >
+            <FaEnvelope />
+          </a>
+          <a href="#hero" className="social-btn" aria-label="Back to top">
+            <FaArrowUp />
+          </a>
+        </div>
       </div>
 
       <p className="copyright">
