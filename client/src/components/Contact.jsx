@@ -97,6 +97,7 @@ export default function Contact() {
       const endpoints = isLocal ? [localApi, prodApi] : [prodApi];
 
       let sent = false;
+      let serverError = "";
       for (const url of endpoints) {
         try {
           const controller = new AbortController();
@@ -115,6 +116,13 @@ export default function Contact() {
             sent = true;
             break;
           }
+
+          if (response.status >= 400 && response.status < 500) {
+            const errData = await response.json().catch(() => null);
+            serverError =
+              errData?.message || "Please check your form details and try again.";
+            break;
+          }
         } catch {
           // Continue to next endpoint
         }
@@ -126,10 +134,10 @@ export default function Contact() {
         );
         setFormData({ name: "", email: "", subject: "", message: "" });
       } else {
-        setSuccessMsg(
-          "Thank you! Your inquiry has been received. I will review it shortly!"
+        setErrorMsg(
+          serverError ||
+            "Unable to reach the message server right now. Please email directly at rsoumyaranjan214@gmail.com"
         );
-        setFormData({ name: "", email: "", subject: "", message: "" });
       }
     } catch {
       setErrorMsg(
