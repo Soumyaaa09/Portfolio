@@ -93,8 +93,8 @@ const fallbackProjects = [
     _id: "7",
     title: "Portfolio Website",
     description:
-      "Modern responsive developer portfolio with 3D tilt animations, interactive category filtering, glassmorphic UI, smooth transitions, and full-stack contact API.",
-    tech: "React.js • Node.js • MongoDB • Framer Motion • Vite",
+      "Modern responsive developer portfolio with 3D WebGL animations, interactive category filtering, glassmorphic UI, smooth transitions, and Supabase PostgreSQL backend.",
+    tech: "React.js • Node.js • Supabase • Framer Motion • Vite",
     image: "portfolio_website.png",
     github: "https://github.com/Soumyaaa09/Portfolio",
     live: "https://portfolio-nu-mocha-89.vercel.app",
@@ -365,22 +365,30 @@ function Projects() {
 
   useEffect(() => {
     const fetchProjects = async () => {
-      try {
-        const res = await axios.get(
-          "https://portfolio-kymh.onrender.com/api/projects"
-        );
-        if (Array.isArray(res.data)) {
-          setProjects(mergeWithFallback(res.data));
-        } else if (Array.isArray(res.data.projects)) {
-          setProjects(mergeWithFallback(res.data.projects));
-        } else {
-          setProjects(normalizeProjects(fallbackProjects));
+      const isLocal = typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
+      const prodApi = "https://portfolio-kymh.onrender.com/api/projects";
+      const localApi = "http://localhost:5000/api/projects";
+      const endpoints = isLocal ? [localApi, prodApi] : [prodApi];
+
+      for (const url of endpoints) {
+        try {
+          const res = await axios.get(url, { timeout: 4000 });
+          if (Array.isArray(res.data) && res.data.length > 0) {
+            setProjects(mergeWithFallback(res.data));
+            return;
+          } else if (Array.isArray(res.data?.projects) && res.data.projects.length > 0) {
+            setProjects(mergeWithFallback(res.data.projects));
+            return;
+          }
+        } catch {
+          // Continue to next endpoint or fallback
         }
-      } catch (error) {
-        console.error("Error fetching projects:", error);
-        setProjects(normalizeProjects(fallbackProjects));
       }
+
+      // If both endpoints unavailable, use cached fallback projects
+      setProjects(normalizeProjects(fallbackProjects));
     };
+
     fetchProjects();
   }, []);
 

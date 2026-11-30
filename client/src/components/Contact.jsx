@@ -43,10 +43,10 @@ function Contact() {
     setSuccessMsg("");
 
     try {
-      const endpoints = [
-        "http://localhost:5000/api/messages",
-        "https://portfolio-kymh.onrender.com/api/messages",
-      ];
+      const isLocal = typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
+      const prodApi = "https://portfolio-kymh.onrender.com/api/messages";
+      const localApi = "http://localhost:5000/api/messages";
+      const endpoints = isLocal ? [localApi, prodApi] : [prodApi];
 
       let sent = false;
       for (const url of endpoints) {

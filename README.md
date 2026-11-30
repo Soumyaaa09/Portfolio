@@ -1,196 +1,167 @@
-# 🚀 Personal Portfolio Website
+# 🚀 Personal Portfolio & Developer Platform
 
-A modern and responsive full-stack portfolio website built using React.js, Node.js, Express.js, and MongoDB Atlas.  
-This portfolio showcases my projects, skills, education, and contact information with a clean UI, smooth animations, and dynamic project management.
-
----
-
-# 🌐 Live Demo
-
-Frontend:https://portfolio-nu-mocha-89.vercel.app/
-Backend API:https://portfolio-kymh.onrender.com
+A modern, responsive full-stack developer portfolio and platform built using **React 19**, **Node.js**, **Express.js**, and **Supabase PostgreSQL**.  
+Showcases projects, skills, cloud systems architecture, and contact management with a luxury cyberpunk / neo-noir theme, Three.js 3D WebGL interactions, and Row Level Security.
 
 ---
 
-# ✨ Features
+## 🌐 Live Deployments
 
-- Modern responsive UI
-- Smooth animations using Framer Motion
-- Dynamic projects section from MongoDB
-- Full-stack MERN architecture
-- Contact form backend integration
-- MongoDB Atlas database connection
-- GitHub project links
-- Fully deployed using Vercel & Render
-- Dark futuristic UI design
+- **Frontend:** https://portfolio-nu-mocha-89.vercel.app/
+- **Backend API:** https://portfolio-kymh.onrender.com
 
 ---
 
-# 🛠️ Tech Stack
+## ✨ Features
 
-## Frontend
-- React.js
-- CSS3
-- Framer Motion
-- Axios
-- React Icons
-
-## Backend
-- Node.js
-- Express.js
-- MongoDB Atlas
-- Mongoose
-
-## Deployment
-- Vercel (Frontend)
-- Render (Backend)
+- **Luxury Cyberpunk Aesthetic:** Deep obsidian black (`#030305`) and neon crimson (`#ff0844`) styling with Syne, Orbitron, and Inter typography.
+- **3D WebGL Hero Canvas:** Three.js scene featuring animated glowing neon toruses, 200+ floating 3D embers, and cursor-reactive parallax depth.
+- **Supabase PostgreSQL Database:** High-performance relational database with triggers, custom indexes, and Row Level Security (RLS).
+- **Dynamic Projects Archive:** Dual-source project fetching with category filters (`AI / ML`, `Cloud`, `Full Stack`, `Frontend`) and interactive modal preview.
+- **Secure Contact Inquiries API:** Validated, sanitized, and rate-limited contact form submissions stored directly in Supabase.
+- **Administrator Security:** RLS policies and Supabase Auth JWT token verification for private message access and project CRUD operations.
+- **Responsive Architecture:** Fully optimized across mobile (320px+), tablet, and desktop displays.
 
 ---
 
-# 📂 Project Structure
+## 🛠️ Tech Stack
+
+### Frontend
+- **Framework:** React 19 + Vite 8
+- **3D & Canvas:** Three.js (WebGL)
+- **Animations:** Framer Motion, React Parallax Tilt, React Simple Typewriter
+- **Networking:** Axios, Fetch API
+- **Icons:** React Icons
+
+### Backend
+- **Runtime:** Node.js
+- **Server:** Express.js
+- **Database:** Supabase PostgreSQL (`@supabase/supabase-js`)
+- **Security:** Supabase Row Level Security (RLS), Supabase Auth JWT verification, Express Rate Limit, Validator, CORS
+
+### Deployment
+- **Frontend:** Vercel
+- **Backend:** Render
+- **Database:** Supabase PostgreSQL
+
+---
+
+## 📂 Project Structure
 
 ```bash
 Portfolio/
-│
-├── client/
+├── client/                      # React 19 Frontend SPA (Vite)
 │   ├── src/
-│   │   ├── assets/
+│   │   ├── assets/              # Project images & 3D character assets
 │   │   ├── components/
-│   │   ├── pages/
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   │
+│   │   │   ├── ThreeDHeroScene  # Three.js WebGL canvas
+│   │   │   ├── Hero             # ANONYMS emblem, 3D bust, vertical right nav
+│   │   │   ├── Navbar           # Cyber dock & mobile drawer
+│   │   │   ├── Background       # Ambient crimson nebulas & perspective grid floor
+│   │   │   ├── About            # 3D tilt stats & cloud history
+│   │   │   ├── Skills           # 3D category cards & animated progress bars
+│   │   │   ├── Projects         # Bento grid & project modal
+│   │   │   ├── Contact          # Contact form terminal
+│   │   │   └── Footer           # Brand footer
+│   │   ├── context/ThemeContext # Dark / Cyber theme state
+│   │   ├── App.jsx              # Main section layout
+│   │   └── index.css            # Cyberpunk design system & CSS variables
+│   ├── .env.example
 │   └── package.json
 │
-├── server/
-│   ├── config/
-│   │   └── db.js
-│   │
-│   ├── controllers/
-│   │   ├── projectController.js
-│   │   └── messageController.js
-│   │
-│   ├── models/
-│   │   ├── Project.js
-│   │   └── Message.js
-│   │
-│   ├── routes/
-│   │   ├── projectRoutes.js
-│   │   └── messageRoutes.js
-│   │
-│   ├── server.js
-│   └── package.json
-│
-└── README.md
+└── server/                      # Express.js REST API
+    ├── config/
+    │   └── supabase.js          # Supabase client configuration
+    ├── controllers/
+    │   ├── projectController.js # Project endpoints
+    │   └── messageController.js # Message endpoints
+    ├── db/
+    │   ├── schema.sql           # PostgreSQL DDL, triggers, indexes & RLS policies
+    │   ├── seed.sql             # Seed data
+    │   └── combined_migration.sql # Single copy-paste migration for Supabase Dashboard
+    ├── middleware/
+    │   ├── authMiddleware.js    # Supabase Auth verification
+    │   └── rateLimiter.js       # Express rate limiting
+    ├── routes/
+    │   ├── projectRoutes.js
+    │   └── messageRoutes.js
+    ├── scripts/
+    │   └── migrateFromMongo.js  # MongoDB -> Supabase migration script
+    ├── services/
+    │   ├── projectService.js    # Database query layer for projects
+    │   └── messageService.js    # Database query layer for messages
+    ├── tests/
+    │   └── api.test.js          # Integration and security test suite
+    ├── .env.example
+    └── server.js
 ```
 
 ---
 
-# ⚙️ Installation & Setup
+## ⚙️ Setup & Installation
 
-## 1️⃣ Clone Repository
+### 1. Clone & Install Dependencies
 
 ```bash
+# Clone the repository
 git clone https://github.com/Soumyaaa09/Portfolio.git
 cd Portfolio
-```
 
----
-
-# 🚀 Frontend Setup
-
-```bash
-cd client
-npm install
-npm run dev
-```
-
-Frontend runs on:
-
-```bash
-http://localhost:5173
-```
-
----
-
-# 🚀 Backend Setup
-
-```bash
+# Install backend dependencies
 cd server
 npm install
-npm run dev
+
+# Install frontend dependencies
+cd ../client
+npm install
 ```
 
-Backend runs on:
+### 2. Configure Environment Variables
 
-```bash
-http://localhost:5000
-```
-
----
-
-# 🔑 Environment Variables
-
-Create a `.env` file inside the `server` folder:
-
+**Server (`server/.env`):**
 ```env
-MONGO_URI=your_mongodb_connection_string
 PORT=5000
+SUPABASE_URL=https://npvxsmrnknonqapoyrob.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=your_supabase_key
+ALLOWED_ORIGINS=http://localhost:5173,https://portfolio-nu-mocha-89.vercel.app
 ```
 
----
+**Client (`client/.env`):**
+```env
+VITE_API_URL=http://localhost:5000
+VITE_PROD_API_URL=https://portfolio-kymh.onrender.com
+```
 
-# 📦 API Routes
+### 3. Run Supabase Database Migration
 
-## Projects
+1. Open your project in the [Supabase Dashboard](https://supabase.com/dashboard).
+2. Go to **SQL Editor** -> **New Query**.
+3. Copy the contents of [`server/db/combined_migration.sql`](file:///server/db/combined_migration.sql) and paste it.
+4. Click **Run**.
+5. All tables, triggers, indexes, Row Level Security policies, and seed data will be created instantly.
+
+### 4. Run Development Servers
 
 ```bash
-GET /api/projects
+# Start backend server (Port 5000)
+npm run dev --prefix server
+
+# Start frontend dev server (Port 5173)
+npm run dev --prefix client
 ```
 
-## Messages
+### 5. Run Test Suite
 
 ```bash
-POST /api/messages
+npm test --prefix server
 ```
 
 ---
 
-# 📸 Screenshots
+## 🔒 Security Architecture
 
-## Home Page
-Modern animated hero section with futuristic UI.
-
-## Projects Section
-Dynamic projects fetched from MongoDB Atlas.
-
-## Contact Section
-Functional contact form connected to backend.
-
----
-
-# 👨‍💻 Author
-
-## Soumya Ranjan Rout
-
-- BCA Student
-- Aspiring Cloud Engineer
-- Full Stack Developer
-
-GitHub: https://github.com/Soumyaaa09
-
----
-
-# ⭐ Future Improvements
-
-- Admin dashboard
-- Blog section
-- Authentication
-- 3D interactive models
-- AWS cloud integration
-
----
-
-# 📜 License
-
-This project is open source and available under the MIT License.
+- **Row Level Security (RLS):** Enabled on both `projects` and `messages` tables.
+- **Public Access:** Anonymous users can read public projects and insert contact inquiries only.
+- **Private Data Protection:** The `GET /api/messages` endpoint and message SELECT queries are strictly protected — only authenticated administrators can access inquiries.
+- **Rate Limiting:** Form submissions are rate-limited to prevent automated spam and denial-of-service attempts.
+- **Credential Safety:** Service role keys are kept exclusively on the server and never committed to source control.
