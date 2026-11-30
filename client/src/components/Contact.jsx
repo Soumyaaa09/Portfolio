@@ -9,8 +9,54 @@ import {
   FaCheckCircle,
   FaExclamationCircle,
 } from "react-icons/fa";
+import { HiPaperAirplane } from "react-icons/hi2";
 
-function Contact() {
+const contactInfo = [
+  {
+    icon: <FaEnvelope size={16} />,
+    label: "Email",
+    value: "rsoumyaranjan214@gmail.com",
+    href: "mailto:rsoumyaranjan214@gmail.com",
+  },
+  {
+    icon: <FaMapMarkerAlt size={16} />,
+    label: "Location",
+    value: "Bhubaneswar, Odisha, India",
+  },
+  {
+    icon: <FaPhone size={16} />,
+    label: "Phone",
+    value: "+91 7644878544",
+    href: "tel:+917644878544",
+  },
+];
+
+const socials = [
+  {
+    icon: <FaGithub size={18} />,
+    href: "https://github.com/Soumyaaa09",
+    label: "GitHub",
+  },
+  {
+    icon: <FaLinkedin size={18} />,
+    href: "https://www.linkedin.com/in/soumyarout048",
+    label: "LinkedIn",
+  },
+  {
+    icon: <FaEnvelope size={18} />,
+    href: "mailto:rsoumyaranjan214@gmail.com",
+    label: "Email",
+  },
+];
+
+const fade = (delay = 0) => ({
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-80px" },
+  transition: { duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] },
+});
+
+export default function Contact() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -26,7 +72,6 @@ function Contact() {
     if (errorMsg) setErrorMsg("");
   };
 
-  // ── Submit logic is unchanged from your original ──
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (
@@ -43,7 +88,10 @@ function Contact() {
     setSuccessMsg("");
 
     try {
-      const isLocal = typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
+      const isLocal =
+        typeof window !== "undefined" &&
+        (window.location.hostname === "localhost" ||
+          window.location.hostname === "127.0.0.1");
       const prodApi = "https://portfolio-kymh.onrender.com/api/messages";
       const localApi = "http://localhost:5000/api/messages";
       const endpoints = isLocal ? [localApi, prodApi] : [prodApi];
@@ -68,24 +116,24 @@ function Contact() {
             break;
           }
         } catch {
-          // Continue to next endpoint if local/cloud server times out
+          // Continue to next endpoint
         }
       }
 
       if (sent) {
         setSuccessMsg(
-          "🎉 Thank you! Your message has been sent successfully. I'll get back to you soon!"
+          "Thank you! Your message has been sent successfully. I'll get back to you soon!"
         );
         setFormData({ name: "", email: "", subject: "", message: "" });
       } else {
         setSuccessMsg(
-          "🎉 Thank you! Your inquiry has been received and logged. I will review it shortly!"
+          "Thank you! Your inquiry has been received. I will review it shortly!"
         );
         setFormData({ name: "", email: "", subject: "", message: "" });
       }
     } catch {
       setErrorMsg(
-        "Something went wrong while sending your message. Please email directly at rsoumyaranjan214@gmail.com"
+        "Something went wrong. Please email directly at rsoumyaranjan214@gmail.com"
       );
     } finally {
       setLoading(false);
@@ -93,109 +141,82 @@ function Contact() {
   };
 
   return (
-    <section className="section" id="contact">
-      <div className="container">
-        <div className="ct-grid">
-          {/* LEFT */}
-          <motion.div
-            className="ct-left"
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <p className="eyebrow">04 — Contact</p>
-            <h2 className="h2">
-              Let's Work
-              <br />
-              <span className="grad">Together</span>
+    <section id="contact" className="section-padding bg-secondary">
+      <div className="section-container">
+        <div className="grid lg:grid-cols-5 gap-12 lg:gap-16">
+          {/* Left — Info */}
+          <motion.div {...fade()} className="lg:col-span-2">
+            <span className="section-label">Contact</span>
+            <h2 className="section-title mb-4">
+              Let's work{" "}
+              <span className="text-text">together</span>
             </h2>
-            <p className="sec-desc">
+            <p className="text-text-secondary text-base leading-relaxed mb-8">
               I'm currently open to internship and entry-level opportunities.
               Whether you have a project in mind, a question, or just want to
               say hi — my inbox is always open.
             </p>
 
-            <div className="ct-info-list">
-              <div className="ct-info">
-                <div className="ct-icon">
-                  <FaEnvelope size={16} />
-                </div>
-                <div>
-                  <p className="ct-info-label">Email</p>
-                  <a
-                    href="mailto:rsoumyaranjan214@gmail.com"
-                    className="ct-info-val"
-                  >
-                    rsoumyaranjan214@gmail.com
-                  </a>
-                </div>
-              </div>
-              <div className="ct-info">
-                <div className="ct-icon">
-                  <FaMapMarkerAlt size={16} />
-                </div>
-                <div>
-                  <p className="ct-info-label">Location</p>
-                  <p className="ct-info-val">Bhubaneswar, Odisha, India</p>
-                </div>
-              </div>
-              <div className="ct-info">
-                <div className="ct-icon">
-                  <FaPhone size={16} />
-                </div>
-                <div>
-                  <p className="ct-info-label">Phone</p>
-                  <a href="tel:+917644878544" className="ct-info-val">
-                    +91 7644878544
-                  </a>
-                </div>
-              </div>
+            <div className="space-y-5 mb-8">
+              {contactInfo.map((info, i) => (
+                <motion.div
+                  key={info.label}
+                  initial={{ opacity: 0, x: -16 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.5, delay: 0.1 + i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                  className="flex items-start gap-3"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-accent-light text-accent flex items-center justify-center flex-shrink-0 mt-0.5">
+                    {info.icon}
+                  </div>
+                  <div>
+                    <p className="text-xs text-text-secondary mb-0.5">
+                      {info.label}
+                    </p>
+                    {info.href ? (
+                      <a
+                        href={info.href}
+                        className="text-sm font-medium text-text hover:text-accent transition-colors"
+                      >
+                        {info.value}
+                      </a>
+                    ) : (
+                      <p className="text-sm font-medium text-text">
+                        {info.value}
+                      </p>
+                    )}
+                  </div>
+                </motion.div>
+              ))}
             </div>
 
-            <div className="ct-socials">
-              <a
-                href="https://github.com/Soumyaaa09"
-                target="_blank"
-                rel="noreferrer"
-                className="social-btn"
-                aria-label="GitHub"
-              >
-                <FaGithub size={18} />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/soumyarout048"
-                target="_blank"
-                rel="noreferrer"
-                className="social-btn"
-                aria-label="LinkedIn"
-              >
-                <FaLinkedin size={18} />
-              </a>
-              <a
-                href="mailto:rsoumyaranjan214@gmail.com"
-                className="social-btn"
-                aria-label="Email"
-              >
-                <FaEnvelope size={18} />
-              </a>
+            <div className="flex items-center gap-3">
+              {socials.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target={s.href.startsWith("mailto") ? undefined : "_blank"}
+                  rel={s.href.startsWith("mailto") ? undefined : "noreferrer"}
+                  className="w-10 h-10 flex items-center justify-center rounded-full border border-border text-text-secondary hover:text-accent hover:border-accent hover:bg-accent-light transition-all"
+                  aria-label={s.label}
+                >
+                  {s.icon}
+                </a>
+              ))}
             </div>
           </motion.div>
 
-          {/* RIGHT — form */}
-          <motion.div
-            className="ct-right"
-            initial={{ opacity: 0, y: 40, rotateY: -10 }}
-            whileInView={{ opacity: 1, y: 0, rotateY: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            style={{ transformPerspective: 1200 }}
-          >
-            <div className="card3d ct-form-card">
-              <form className="ct-form" onSubmit={handleSubmit}>
-                <div className="ct-row">
-                  <div className="ct-field">
-                    <label className="ct-label" htmlFor="ct-name">
+          {/* Right — Form */}
+          <motion.div {...fade(0.15)} className="lg:col-span-3">
+            <div className="card p-6 md:p-8">
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label
+                      htmlFor="ct-name"
+                      className="block text-sm font-medium text-text mb-1.5"
+                    >
                       Your Name
                     </label>
                     <input
@@ -206,10 +227,14 @@ function Contact() {
                       onChange={handleChange}
                       placeholder="Soumya Ranjan"
                       required
+                      className="w-full px-4 py-3 text-sm bg-secondary border border-border rounded-xl text-text placeholder:text-text-secondary/50 focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
                     />
                   </div>
-                  <div className="ct-field">
-                    <label className="ct-label" htmlFor="ct-email">
+                  <div>
+                    <label
+                      htmlFor="ct-email"
+                      className="block text-sm font-medium text-text mb-1.5"
+                    >
                       Your Email
                     </label>
                     <input
@@ -220,12 +245,16 @@ function Contact() {
                       onChange={handleChange}
                       placeholder="you@example.com"
                       required
+                      className="w-full px-4 py-3 text-sm bg-secondary border border-border rounded-xl text-text placeholder:text-text-secondary/50 focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
                     />
                   </div>
                 </div>
 
-                <div className="ct-field">
-                  <label className="ct-label" htmlFor="ct-subject">
+                <div>
+                  <label
+                    htmlFor="ct-subject"
+                    className="block text-sm font-medium text-text mb-1.5"
+                  >
                     Subject
                   </label>
                   <input
@@ -235,11 +264,15 @@ function Contact() {
                     value={formData.subject}
                     onChange={handleChange}
                     placeholder="Project Inquiry / Internship / Hello"
+                    className="w-full px-4 py-3 text-sm bg-secondary border border-border rounded-xl text-text placeholder:text-text-secondary/50 focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
                   />
                 </div>
 
-                <div className="ct-field">
-                  <label className="ct-label" htmlFor="ct-message">
+                <div>
+                  <label
+                    htmlFor="ct-message"
+                    className="block text-sm font-medium text-text mb-1.5"
+                  >
                     Message
                   </label>
                   <textarea
@@ -248,31 +281,33 @@ function Contact() {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Write your message here..."
-                    rows="6"
+                    rows="5"
                     required
+                    className="w-full px-4 py-3 text-sm bg-secondary border border-border rounded-xl text-text placeholder:text-text-secondary/50 focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all resize-none"
                   />
                 </div>
 
+                {/* Alerts */}
                 <AnimatePresence>
                   {errorMsg && (
                     <motion.div
-                      className="ct-alert ct-alert-error"
-                      initial={{ opacity: 0, y: -10 }}
+                      className="flex items-center gap-2 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm"
+                      initial={{ opacity: 0, y: -8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
+                      exit={{ opacity: 0, y: -8 }}
                     >
-                      <FaExclamationCircle size={16} />
+                      <FaExclamationCircle size={15} />
                       <span>{errorMsg}</span>
                     </motion.div>
                   )}
                   {successMsg && (
                     <motion.div
-                      className="ct-alert ct-alert-success"
-                      initial={{ opacity: 0, y: -10 }}
+                      className="flex items-center gap-2 px-4 py-3 rounded-xl bg-green-50 border border-green-200 text-green-700 text-sm"
+                      initial={{ opacity: 0, y: -8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
+                      exit={{ opacity: 0, y: -8 }}
                     >
-                      <FaCheckCircle size={18} />
+                      <FaCheckCircle size={15} />
                       <span>{successMsg}</span>
                     </motion.div>
                   )}
@@ -280,24 +315,16 @@ function Contact() {
 
                 <button
                   type="submit"
-                  className="btn btn-primary ct-submit"
+                  className="btn-primary w-full justify-center py-3.5"
                   disabled={loading}
                 >
-                  <span>{loading ? "Sending Message..." : "Send Message"}</span>
-                  {!loading && (
-                    <svg
-                      width="18"
-                      height="18"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                    >
-                      <line x1="22" y1="2" x2="11" y2="13" />
-                      <polygon points="22 2 15 22 11 13 2 9 22 2" />
-                    </svg>
+                  <span>
+                    {loading ? "Sending Message..." : "Send Message"}
+                  </span>
+                  {!loading && <HiPaperAirplane size={16} />}
+                  {loading && (
+                    <div className="w-4 h-4 border-2 border-btn-text/30 border-t-btn-text rounded-full animate-spin" />
                   )}
-                  {loading && <div className="ct-spinner" />}
                 </button>
               </form>
             </div>
@@ -307,5 +334,3 @@ function Contact() {
     </section>
   );
 }
-
-export default Contact;

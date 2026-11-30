@@ -1,7 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import axios from "axios";
 import { motion, AnimatePresence } from "framer-motion";
-import Tilt from "react-parallax-tilt";
 import {
   FaGithub,
   FaExternalLinkAlt,
@@ -20,6 +19,8 @@ import blogPlatformImg from "../assets/blog_platform.png";
 import ecommerceImg from "../assets/ecommerce_platform.png";
 import taskManagementImg from "../assets/task_management.png";
 import portfolioWebsiteImg from "../assets/portfolio_website.png";
+import floodwatchImg from "../assets/floodwatch.jpg";
+import pgManagementImg from "../assets/pg_management.jpg";
 
 const projectImages = {
   "project1.png": project1,
@@ -30,6 +31,8 @@ const projectImages = {
   "ecommerce_platform.png": ecommerceImg,
   "task_management.png": taskManagementImg,
   "portfolio_website.png": portfolioWebsiteImg,
+  "floodwatch.jpg": floodwatchImg,
+  "pg_management.jpg": pgManagementImg,
 };
 
 const fallbackProjects = [
@@ -77,23 +80,23 @@ const fallbackProjects = [
   },
   {
     _id: "6",
-    title: "Task Management Suite",
+    title: "FloodWatch — Flood Risk Monitoring",
     description:
-      "Collaborative productivity and workflow tracking suite with Kanban boards, real-time status updates, priority tagging, and team assignment capabilities.",
-    tech: "React.js • Node.js • Express • Socket.io • MongoDB",
-    image: "task_management.png",
-    github: "https://github.com/Soumyaaa09/Task-management",
+      "Odisha rainfall monitoring and hydrological decision-support platform for the Mahanadi Delta. Features Open-Meteo weather ingestion, rainfall risk engine with Antecedent Rainfall Indicators (ARI), alert lifecycle management, and PostgreSQL/PostGIS RLS security.",
+    tech: "Python • FastAPI • React.js • Tailwind CSS • PostgreSQL • Supabase • Docker",
+    image: "floodwatch.jpg",
+    github: "https://github.com/Soumyaaa09/flood-risk-monitoring",
     live: "",
     featured: false,
-    stars: 7,
-    forks: 1,
+    stars: 0,
+    forks: 0,
     tag: "Full Stack",
   },
   {
     _id: "7",
     title: "Portfolio Website",
     description:
-      "Modern responsive developer portfolio with 3D WebGL animations, interactive category filtering, glassmorphic UI, smooth transitions, and Supabase PostgreSQL backend.",
+      "Modern responsive developer portfolio with smooth animations, interactive category filtering, clean UI, and Supabase PostgreSQL backend.",
     tech: "React.js • Node.js • Supabase • Framer Motion • Vite",
     image: "portfolio_website.png",
     github: "https://github.com/Soumyaaa09/Portfolio",
@@ -103,19 +106,32 @@ const fallbackProjects = [
     forks: 2,
     tag: "Frontend",
   },
+  {
+    _id: "8",
+    title: "Student PG Management System",
+    description:
+      "Internal single-building PG management portal with dedicated PG Owner and Student workspaces, PostgreSQL Row Level Security (RLS), role-based routing, and owner-verified student onboarding.",
+    tech: "React.js • Vite • Tailwind CSS • Supabase • PostgreSQL • Recharts",
+    image: "pg_management.jpg",
+    github: "https://github.com/Soumyaaa09/PG-Management-Portal",
+    live: "",
+    featured: false,
+    stars: 0,
+    forks: 0,
+    tag: "Full Stack",
+  },
 ];
 
-/* One accent per category. Everything else (bg / border) is derived in CSS. */
 const tagColors = {
-  "Full Stack": "#ffa21f",
-  Cloud: "#34d399",
-  Frontend: "#ff6a1f",
-  "AI / ML": "#f5d78e",
-  Personal: "#fb7185",
+  "Full Stack": "#000000",
+  Cloud: "#000000",
+  Frontend: "#000000",
+  "AI / ML": "#000000",
+  Personal: "#000000",
 };
 const tagColor = (tag) => tagColors[tag] || tagColors.Personal;
 
-/* ── Data helpers (unchanged logic) ── */
+/* ── Data helpers (preserved logic) ── */
 const normalizeProjects = (list) => {
   if (!Array.isArray(list)) return fallbackProjects;
   return list.map((p, index) => {
@@ -174,6 +190,8 @@ const normalizeProjects = (list) => {
       lowerTitle.includes("nexus")
     )
       image = "ecommerce_platform.png";
+    else if (lowerTitle.includes("flood")) image = "floodwatch.jpg";
+    else if (lowerTitle.includes("pg")) image = "pg_management.jpg";
     else if (
       lowerTitle.includes("task") ||
       lowerTitle.includes("manage") ||
@@ -203,7 +221,8 @@ const mergeWithFallback = (apiList) => {
     return (
       !lower.includes("blog platform") &&
       !lower.includes("e-commerce") &&
-      !lower.includes("ecommerce")
+      !lower.includes("ecommerce") &&
+      !lower.includes("task management")
     );
   });
   const normalizedApi = normalizeProjects(filteredApi);
@@ -223,49 +242,24 @@ const mergeWithFallback = (apiList) => {
   return normalizeProjects([...normalizedApi, ...extraFromFallback]);
 };
 
-/* ── Animated counter hook ── */
-function useCounter(target, duration = 1200) {
-  const [count, setCount] = useState(0);
-  useEffect(() => {
-    let start = 0;
-    const step = Math.max(1, Math.ceil(target / (duration / 16)));
-    const timer = setInterval(() => {
-      start += step;
-      if (start >= target) {
-        setCount(target);
-        clearInterval(timer);
-      } else {
-        setCount(start);
-      }
-    }, 16);
-    return () => clearInterval(timer);
-  }, [target, duration]);
-  return count;
-}
-
-function StatPill({ icon: Icon, value, size = 12 }) {
-  const animatedValue = useCounter(value);
-  return (
-    <span className="pj-meta-item">
-      <Icon size={size} /> {animatedValue}
-    </span>
-  );
-}
-
+/* ── TechChips ── */
 const TechChips = ({ tech }) => (
-  <div className="pj-tech-wrap">
+  <div className="flex flex-wrap gap-1.5 mt-3">
     {(tech || "")
       .split("•")
       .filter((t) => t.trim())
       .map((t) => (
-        <span className="pj-tech-chip" key={t}>
+        <span
+          className="px-2.5 py-1 text-[11px] font-medium bg-secondary text-text-secondary rounded-full"
+          key={t}
+        >
           {t.trim()}
         </span>
       ))}
   </div>
 );
 
-/* ── Project Detail Modal ── */
+/* ── Project Modal ── */
 function ProjectModal({ project, onClose }) {
   useEffect(() => {
     const handleEsc = (e) => e.key === "Escape" && onClose();
@@ -279,73 +273,82 @@ function ProjectModal({ project, onClose }) {
 
   return (
     <motion.div
-      className="pj-modal-backdrop"
+      className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.3 }}
+      transition={{ duration: 0.25 }}
       onClick={onClose}
     >
       <motion.div
-        className="pj-modal"
-        style={{ "--tc": tagColor(project.tag), transformPerspective: 1400 }}
-        initial={{ opacity: 0, scale: 0.92, y: 50, rotateX: 10 }}
-        animate={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
-        exit={{ opacity: 0, scale: 0.92, y: 50, rotateX: 10 }}
-        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+        className="relative bg-primary border border-border rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-auto"
+        initial={{ opacity: 0, scale: 0.95, y: 20 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.95, y: 20 }}
+        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
         aria-label={project.title}
       >
         <button
-          className="pj-modal-close"
+          className="absolute top-4 right-4 z-10 w-8 h-8 flex items-center justify-center rounded-full bg-white/80 backdrop-blur text-text-secondary hover:text-text hover:bg-white shadow-sm transition-all"
           onClick={onClose}
           aria-label="Close modal"
         >
-          <FaTimes size={16} />
+          <FaTimes size={14} />
         </button>
 
-        <div className="pj-modal-img">
+        <div className="relative h-56 overflow-hidden rounded-t-2xl">
           <img
             src={projectImages[project.image] || projectImages["project2.jpg"]}
             alt={project.title}
+            className="w-full h-full object-cover"
           />
-          <div className="pj-img-fade" />
-          {project.tag && <span className="pj-badge">{project.tag}</span>}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+          {project.tag && (
+            <span
+              className="absolute top-4 left-4 px-3 py-1 text-xs font-medium rounded-full text-white"
+              style={{ backgroundColor: tagColor(project.tag) }}
+            >
+              {project.tag}
+            </span>
+          )}
         </div>
 
-        <div className="pj-modal-body">
-          <h3 className="pj-modal-title">{project.title}</h3>
-          <p className="pj-modal-desc">{project.description}</p>
+        <div className="p-6 md:p-8">
+          <h3 className="text-xl font-bold text-text mb-3">{project.title}</h3>
+          <p className="text-sm text-text-secondary leading-relaxed mb-4">
+            {project.description}
+          </p>
           <TechChips tech={project.tech} />
 
-          <div className="pj-modal-stats">
-            <span className="pj-meta-item">
-              <FaStar size={13} /> {project.stars || 0} stars
+          <div className="flex items-center gap-4 mt-5 text-xs text-text-secondary">
+            <span className="inline-flex items-center gap-1">
+              <FaStar size={12} /> {project.stars || 0} stars
             </span>
-            <span className="pj-meta-item">
-              <FaCodeBranch size={13} /> {project.forks || 0} forks
+            <span className="inline-flex items-center gap-1">
+              <FaCodeBranch size={12} /> {project.forks || 0} forks
             </span>
           </div>
 
-          <div className="pj-actions">
+          <div className="flex flex-wrap gap-3 mt-6">
             <a
               href={project.github}
               target="_blank"
               rel="noreferrer"
-              className="btn btn-primary"
+              className="btn-primary text-sm"
             >
-              <FaGithub size={16} /> View on GitHub
+              <FaGithub size={15} /> View on GitHub
             </a>
             {project.live && (
               <a
                 href={project.live}
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-ghost"
+                className="btn-secondary text-sm"
               >
-                <FaExternalLinkAlt size={13} /> Live Demo
+                <FaExternalLinkAlt size={12} /> Live Demo
               </a>
             )}
           </div>
@@ -356,7 +359,7 @@ function ProjectModal({ project, onClose }) {
 }
 
 /* ── Main Projects Component ── */
-function Projects() {
+export default function Projects() {
   const [projects, setProjects] = useState(() =>
     normalizeProjects(fallbackProjects)
   );
@@ -365,7 +368,10 @@ function Projects() {
 
   useEffect(() => {
     const fetchProjects = async () => {
-      const isLocal = typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
+      const isLocal =
+        typeof window !== "undefined" &&
+        (window.location.hostname === "localhost" ||
+          window.location.hostname === "127.0.0.1");
       const prodApi = "https://portfolio-kymh.onrender.com/api/projects";
       const localApi = "http://localhost:5000/api/projects";
       const endpoints = isLocal ? [localApi, prodApi] : [prodApi];
@@ -376,7 +382,10 @@ function Projects() {
           if (Array.isArray(res.data) && res.data.length > 0) {
             setProjects(mergeWithFallback(res.data));
             return;
-          } else if (Array.isArray(res.data?.projects) && res.data.projects.length > 0) {
+          } else if (
+            Array.isArray(res.data?.projects) &&
+            res.data.projects.length > 0
+          ) {
             setProjects(mergeWithFallback(res.data.projects));
             return;
           }
@@ -385,7 +394,6 @@ function Projects() {
         }
       }
 
-      // If both endpoints unavailable, use cached fallback projects
       setProjects(normalizeProjects(fallbackProjects));
     };
 
@@ -397,280 +405,167 @@ function Projects() {
     ...Array.from(new Set(projects.map((p) => p.tag || "Personal"))),
   ];
 
-  const featured = projects.find((p) => p.featured) || projects[0];
-  const showFeatured =
-    activeFilter === "All" || (featured && featured.tag === activeFilter);
-
   const filteredProjects =
     activeFilter === "All"
-      ? projects.filter((p) => p._id !== featured?._id)
-      : showFeatured
-      ? projects.filter((p) => p.tag === activeFilter && p._id !== featured?._id)
+      ? projects
       : projects.filter((p) => p.tag === activeFilter);
 
   const openModal = useCallback((project) => setSelectedProject(project), []);
   const closeModal = useCallback(() => setSelectedProject(null), []);
 
   return (
-    <section className="section" id="projects">
-      <div className="container">
-        <div className="sec-head">
-          <motion.p
-            className="eyebrow"
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            03 — Work
-          </motion.p>
-          <motion.h2
-            className="h2"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.08 }}
-          >
-            Featured <span className="grad">Projects</span>
-          </motion.h2>
-          <motion.p
-            className="sec-desc"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.16 }}
-          >
+    <section id="projects" className="section-padding bg-primary">
+      <div className="section-container">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6 }}
+          className="mb-12"
+        >
+          <span className="section-label">Projects</span>
+          <h2 className="section-title">
+            Featured <span className="text-text">work</span>
+          </h2>
+          <p className="section-subtitle">
             A selection of projects I've built — from full-stack web apps to
             cloud-powered tools.
-          </motion.p>
-        </div>
+          </p>
+        </motion.div>
 
         {/* Filters */}
         <motion.div
-          className="pj-filters"
+          className="flex flex-wrap gap-2 mb-10"
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
+          transition={{ duration: 0.5, delay: 0.15 }}
         >
           {categories.map((cat) => (
             <button
               key={cat}
-              className={`pj-filter ${activeFilter === cat ? "active" : ""}`}
               onClick={() => setActiveFilter(cat)}
+              className={`relative px-4 py-2 text-sm font-medium rounded-full transition-all duration-300 ${
+                activeFilter === cat
+                  ? "text-btn-text"
+                  : "text-text-secondary hover:text-text bg-secondary hover:bg-border"
+              }`}
             >
               {activeFilter === cat && (
                 <motion.span
-                  className="pj-filter-bg"
-                  layoutId="activeFilter"
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  layoutId="projectFilter"
+                  className="absolute inset-0 bg-accent rounded-full"
+                  transition={{ type: "spring", stiffness: 350, damping: 30 }}
                 />
               )}
-              <span className="pj-filter-label">{cat}</span>
+              <span className="relative z-10">{cat}</span>
             </button>
           ))}
         </motion.div>
 
-        {/* Featured */}
-        {showFeatured && featured && (
-          <motion.div
-            className="pj-featured-wrap"
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            style={{ "--tc": tagColor(featured.tag) }}
-          >
-            <div className="pj-featured-glow" />
-            <div
-              className="card3d pj-featured"
-              onClick={() => openModal(featured)}
-            >
-              <Tilt
-                tiltMaxAngleX={8}
-                tiltMaxAngleY={8}
-                scale={1.02}
-                transitionSpeed={900}
-                glareEnable
-                glareMaxOpacity={0.18}
-                glareColor="#ffa21f"
-                glarePosition="all"
-                glareBorderRadius="16px"
-                className="pj-featured-tilt tilt3d"
-              >
-                <div className="pj-featured-img">
-                  <img
-                    src={
-                      projectImages[featured.image] ||
-                      projectImages["project2.jpg"]
-                    }
-                    alt={featured.title}
-                  />
-                  <div className="pj-img-fade" />
-                  <span className="pj-featured-label">
-                    <span className="status-dot" /> Featured Project
-                  </span>
-                </div>
-              </Tilt>
-
-              <div className="pj-featured-info">
-                {featured.tag && (
-                  <span className="pj-badge pj-badge-inline">{featured.tag}</span>
-                )}
-                <h3 className="pj-featured-title">{featured.title}</h3>
-                <p className="pj-featured-desc">{featured.description}</p>
-                <TechChips tech={featured.tech} />
-
-                <div className="pj-meta">
-                  <StatPill icon={FaStar} value={featured.stars || 0} />
-                  <StatPill icon={FaCodeBranch} value={featured.forks || 0} />
-                </div>
-
-                <div className="pj-actions">
-                  <a
-                    href={featured.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn btn-primary"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <FaGithub size={15} /> View on GitHub
-                  </a>
-                  {featured.live && (
-                    <a
-                      href={featured.live}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn btn-ghost"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <FaExternalLinkAlt size={13} /> Live Demo
-                    </a>
-                  )}
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        )}
-
         {/* Grid */}
-        <div
-          className={`pj-grid ${
-            filteredProjects.length === 1 ? "pj-grid-single" : ""
-          }`}
-        >
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, i) => (
               <motion.div
-                key={project._id}
+                key={project._id || project.title}
                 layout
-                initial={{ opacity: 0, scale: 0.9, y: 30 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.45, delay: i * 0.07 }}
+                initial={{ opacity: 0, y: 24, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.4, delay: i * 0.06 }}
                 onClick={() => openModal(project)}
-                className="pj-cell"
-                style={{ "--tc": tagColor(project.tag) }}
+                className="card card-hover !border-text/80 hover:!border-text shadow-sm cursor-pointer group overflow-hidden"
               >
-                <Tilt
-                  tiltMaxAngleX={10}
-                  tiltMaxAngleY={10}
-                  scale={1.03}
-                  transitionSpeed={800}
-                  glareEnable
-                  glareMaxOpacity={0.14}
-                  glareColor="#ffa21f"
-                  glarePosition="all"
-                  glareBorderRadius="22px"
-                  className="tilt3d"
-                >
-                  <div className="card3d pj-card">
-                    <div className="pj-card-img">
-                      <img
-                        src={
-                          projectImages[project.image] ||
-                          projectImages["project2.jpg"]
-                        }
-                        alt={project.title}
-                      />
-                      <div className="pj-img-fade" />
-                      {project.tag && (
-                        <span className="pj-badge">{project.tag}</span>
-                      )}
-                      <div className="pj-hover">
-                        <span className="pj-hover-btn">
-                          <FaFolder size={14} /> View Details
-                          <FaArrowRight size={11} />
-                        </span>
-                      </div>
+                {/* Image */}
+                <div className="relative h-44 overflow-hidden border-b border-text/15">
+                  <img
+                    src={
+                      projectImages[project.image] ||
+                      projectImages["project2.jpg"]
+                    }
+                    alt={project.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  {project.tag && (
+                    <span
+                      className="absolute top-3 left-3 px-2.5 py-0.5 text-[10px] font-semibold rounded-full text-white"
+                      style={{ backgroundColor: tagColor(project.tag) }}
+                    >
+                      {project.tag}
+                    </span>
+                  )}
+                  {/* Hover overlay */}
+                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <span className="inline-flex items-center gap-2 px-4 py-2 bg-white/90 backdrop-blur text-text text-xs font-medium rounded-full shadow-lg">
+                      <FaFolder size={12} /> View Details <FaArrowRight size={10} />
+                    </span>
+                  </div>
+                </div>
+
+                {/* Body */}
+                <div className="p-5">
+                  <h3 className="text-base font-semibold text-text mb-1.5 group-hover:text-accent transition-colors">
+                    {project.title}
+                  </h3>
+                  <p className="text-xs text-text-secondary leading-relaxed line-clamp-2 mb-3">
+                    {project.description}
+                  </p>
+                  <TechChips tech={project.tech} />
+
+                  <div className="flex items-center justify-between mt-4 pt-4 border-t border-border">
+                    <div className="flex items-center gap-3 text-xs text-text-secondary">
+                      <span className="inline-flex items-center gap-1">
+                        <FaStar size={11} /> {project.stars || 0}
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <FaCodeBranch size={11} /> {project.forks || 0}
+                      </span>
                     </div>
-
-                    <div className="pj-card-body">
-                      <h3 className="pj-card-title z2">{project.title}</h3>
-                      <p className="pj-card-desc z1">{project.description}</p>
-                      <div className="z1">
-                        <TechChips tech={project.tech} />
-                      </div>
-
-                      <div className="pj-card-foot z1">
-                        <div className="pj-meta">
-                          <StatPill
-                            icon={FaStar}
-                            value={project.stars || 0}
-                            size={11}
-                          />
-                          <StatPill
-                            icon={FaCodeBranch}
-                            value={project.forks || 0}
-                            size={11}
-                          />
-                        </div>
-                        <div className="pj-links">
-                          <a
-                            href={project.github}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="icon-btn"
-                            onClick={(e) => e.stopPropagation()}
-                            aria-label="GitHub"
-                          >
-                            <FaGithub size={15} />
-                          </a>
-                          {project.live && (
-                            <a
-                              href={project.live}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="icon-btn"
-                              onClick={(e) => e.stopPropagation()}
-                              aria-label="Live Demo"
-                            >
-                              <FaExternalLinkAlt size={13} />
-                            </a>
-                          )}
-                        </div>
-                      </div>
+                    <div className="flex items-center gap-2">
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="w-8 h-8 flex items-center justify-center rounded-full text-text-secondary hover:text-accent hover:bg-accent-light transition-all"
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label="GitHub"
+                      >
+                        <FaGithub size={14} />
+                      </a>
+                      {project.live && (
+                        <a
+                          href={project.live}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="w-8 h-8 flex items-center justify-center rounded-full text-text-secondary hover:text-accent hover:bg-accent-light transition-all"
+                          onClick={(e) => e.stopPropagation()}
+                          aria-label="Live Demo"
+                        >
+                          <FaExternalLinkAlt size={12} />
+                        </a>
+                      )}
                     </div>
                   </div>
-                </Tilt>
+                </div>
               </motion.div>
             ))}
           </AnimatePresence>
         </div>
 
-        {!showFeatured &&
-          filteredProjects.length === 0 &&
-          activeFilter !== "All" && (
-            <motion.div
-              className="pj-empty"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.4 }}
-            >
-              <FaFolder size={32} />
-              <p>No {activeFilter} projects yet.</p>
-            </motion.div>
-          )}
+        {filteredProjects.length === 0 && activeFilter !== "All" && (
+          <motion.div
+            className="text-center py-16 text-text-secondary"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.4 }}
+          >
+            <FaFolder size={28} className="mx-auto mb-3 opacity-30" />
+            <p className="text-sm">No {activeFilter} projects yet.</p>
+          </motion.div>
+        )}
 
         <AnimatePresence>
           {selectedProject && (
@@ -681,5 +576,3 @@ function Projects() {
     </section>
   );
 }
-
-export default Projects;
